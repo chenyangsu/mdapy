@@ -306,9 +306,21 @@ def elements_file(masses="", labels=""):
     [
         ("1 63.546 # Cu\n2 91.224 # Zr", "", ["Cu", "Zr"]),  # comments
         ("1 63.546 # Ag\n2 91.224 # Zr", "", ["Ag", "Zr"]),  # comments beat masses
+        ("2 91.224 # Zr\n1 63.546 # Cu", "", ["Cu", "Zr"]),  # out-of-order comments
         ("1 63.546\n2 91.224", "1 Al\n2 Ni", ["Al", "Ni"]),  # labels beat masses
         ("1 63.546\n2 91.224", "1 ca\n2 Zr", ["Cu", "Zr"]),  # labels must be exact
         ("1 63.546\n2 91.224", "", ["Cu", "Zr"]),  # masses
+        ("2 91.224\n1 63.546", "", ["Cu", "Zr"]),  # out-of-order masses
+        (
+            "HW 1.008 # H\nOW 15.9994 # O",
+            "1 OW\n2 HW",
+            ["O", "H"],
+        ),  # out-of-order labels
+        (
+            "HW 1.008\nOW 15.9994",
+            "1 OW\n2 HW",
+            ["O", "H"],
+        ),  # out-of-order labeled masses
         ("1 63.546 # Cu\n2 14.027 # CH2", "", None),  # CH2 is not an element
         ("1 1.0\n2 2.0", "", None),
         ("", "", None),
